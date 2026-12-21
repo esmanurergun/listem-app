@@ -55,9 +55,12 @@ export function KayitProvider({ children }) {
   function sil(id) {
     setKayitlar(kayitlar.filter((k) => k.id !== id));
   }
-
+  function puanVer(id, puan) {
+    setKayitlar(kayitlar.map((k) => (k.id === id ? { ...k, puan } : k)));
+  }
+  
   return (
-    <KayitContext.Provider value={{ kayitlar, yuklendi, hata, ekle, durumIlerlet, sil }}>
+    <KayitContext.Provider value={{ kayitlar, yuklendi, hata, ekle, durumIlerlet, sil, puanVer }}>
       {children}
     </KayitContext.Provider>
   );
