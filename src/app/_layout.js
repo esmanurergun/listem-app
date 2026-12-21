@@ -1,5 +1,10 @@
 import { Stack } from "expo-router";
+import { KayitProvider } from "../context/KayitContext";
 
 export default function Layout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (
+    <KayitProvider>
+      <Stack screenOptions={{ headerShown: false }} />
+    </KayitProvider>
+  );
 }
