@@ -1,16 +1,18 @@
-import { useState } from "react";
-import { View, Text, TextInput, Pressable, ScrollView, StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
-import { useKayitlar } from "../context/KayitContext";
+import { useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import SecenekSatiri from "../components/SecenekSatiri";
 import Yildizlar from "../components/Yildizlar";
-import { TURLER, DURUMLAR } from "../data/sabitler";
-import { RENK } from "../data/tema";
+import { useKayitlar } from "../context/KayitContext";
+import { useTema } from "../context/TemaContext";
+import { DURUMLAR, TURLER } from "../data/sabitler";
 
 export default function Ekle() {
   const router = useRouter();
   const { ekle } = useKayitlar();
+  const { renk: RENK } = useTema();
+  const styles = stiller(RENK);
 
   const [baslik, setBaslik] = useState("");
   const [tur, setTur] = useState("Kitap");
@@ -47,6 +49,7 @@ export default function Ekle() {
               setHata("");
             }}
             placeholder="Örn. Dune"
+            placeholderTextColor={RENK.soluk}
           />
           {hata !== "" && <Text style={styles.hata}>{hata}</Text>}
         </View>
@@ -74,24 +77,25 @@ export default function Ekle() {
   );
 }
 
-const styles = StyleSheet.create({
-  ekran: { flex: 1, backgroundColor: RENK.zemin },
-  icerik: { padding: 20, gap: 18 },
-  ust: { flexDirection: "row", alignItems: "center", gap: 14 },
-  geri: {
-    width: 44, height: 44, borderRadius: 22, borderWidth: 1,
-    borderColor: "#6E7F90", backgroundColor: RENK.beyaz,
-    alignItems: "center", justifyContent: "center",
-  },
-  geriYazi: { fontSize: 20, color: RENK.yazi },
-  baslik: { fontSize: 28, fontWeight: "bold", color: RENK.yazi },
-  etiket: { fontSize: 13, fontWeight: "bold", color: RENK.yazi, marginBottom: 6 },
-  girdi: {
-    height: 48, borderWidth: 1, borderColor: "#6E7F90", borderRadius: 12,
-    paddingHorizontal: 14, fontSize: 15, backgroundColor: RENK.beyaz, color: RENK.yazi,
-  },
-  girdiHata: { borderColor: RENK.hata, borderWidth: 2 },
-  hata: { color: RENK.hata, fontSize: 13, marginTop: 6 },
-  buton: { height: 50, borderRadius: 12, backgroundColor: RENK.vurgu, alignItems: "center", justifyContent: "center" },
-  butonYazi: { color: RENK.beyaz, fontSize: 16, fontWeight: "bold" },
-});
+const stiller = (RENK) =>
+  StyleSheet.create({
+    ekran: { flex: 1, backgroundColor: RENK.zemin },
+    icerik: { padding: 20, gap: 18 },
+    ust: { flexDirection: "row", alignItems: "center", gap: 14 },
+    geri: {
+      width: 44, height: 44, borderRadius: 22, borderWidth: 1,
+      borderColor: RENK.girdiKenar, backgroundColor: RENK.yuzey,
+      alignItems: "center", justifyContent: "center",
+    },
+    geriYazi: { fontSize: 20, color: RENK.yazi },
+    baslik: { fontSize: 28, fontWeight: "bold", color: RENK.yazi },
+    etiket: { fontSize: 13, fontWeight: "bold", color: RENK.yazi, marginBottom: 6 },
+    girdi: {
+      height: 48, borderWidth: 1, borderColor: RENK.girdiKenar, borderRadius: 12,
+      paddingHorizontal: 14, fontSize: 15, backgroundColor: RENK.yuzey, color: RENK.yazi,
+    },
+    girdiHata: { borderColor: RENK.hata, borderWidth: 2 },
+    hata: { color: RENK.hata, fontSize: 13, marginTop: 6 },
+    buton: { height: 50, borderRadius: 12, backgroundColor: RENK.vurgu, alignItems: "center", justifyContent: "center" },
+    butonYazi: { color: RENK.beyaz, fontSize: 16, fontWeight: "bold" },
+  });

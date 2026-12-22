@@ -1,7 +1,9 @@
-import { View, Text, Pressable } from "react-native";
-import { RENK } from "../data/tema";
+import { Pressable, Text, View } from "react-native";
+import { useTema } from "../context/TemaContext";
 
 export default function Yildizlar({ puan, onSec, boyut = 16 }) {
+  const { renk: RENK } = useTema();
+
   return (
     <View style={{ flexDirection: "row", gap: 2 }}>
       {[1, 2, 3, 4, 5].map((n) => {

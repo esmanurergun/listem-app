@@ -1,6 +1,6 @@
-import { View, Text, Pressable, StyleSheet } from "react-native";
-import Yildizlar from "./Yildizlar";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { RENK } from "../data/tema";
+import Yildizlar from "./Yildizlar";
 
 export default function KayitKarti({ kayit, onPress }) {
   return (
@@ -19,7 +19,7 @@ export default function KayitKarti({ kayit, onPress }) {
 
 const styles = StyleSheet.create({
   kart: {
-    backgroundColor: RENK.beyaz,
+    backgroundColor: RENK.yuzey,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: RENK.kenar,

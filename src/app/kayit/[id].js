@@ -1,17 +1,19 @@
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
-import { View, Text, Pressable, ActivityIndicator, StyleSheet } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter, useLocalSearchParams } from "expo-router";
-import { useKayitlar } from "../../context/KayitContext";
-import Yildizlar from "../../components/Yildizlar";
 import OnayKutusu from "../../components/OnayKutusu";
+import Yildizlar from "../../components/Yildizlar";
+import { useKayitlar } from "../../context/KayitContext";
+import { useTema } from "../../context/TemaContext";
 import { DURUMLAR } from "../../data/sabitler";
-import { RENK } from "../../data/tema";
 
 export default function Detay() {
   const router = useRouter();
   const { id } = useLocalSearchParams();
   const { kayitlar, yuklendi, durumIlerlet, sil, puanVer } = useKayitlar();
+  const { renk: RENK } = useTema();
+  const styles = stiller(RENK);
   const [onayAcik, setOnayAcik] = useState(false);
 
   const kayit = kayitlar.find((k) => k.id === id);
@@ -38,7 +40,7 @@ export default function Detay() {
   if (!yuklendi) {
     return (
       <SafeAreaView style={styles.ekran}>
-        <ActivityIndicator size="large" color={RENK.vurgu} style={{ marginTop: 80 }} />
+        <ActivityIndicator size="large" color={RENK.vurguYazi} style={{ marginTop: 80 }} />
       </SafeAreaView>
     );
   }
@@ -106,26 +108,27 @@ export default function Detay() {
   );
 }
 
-const styles = StyleSheet.create({
-  ekran: { flex: 1, backgroundColor: RENK.zemin },
-  icerik: { flex: 1, padding: 20, gap: 20 },
-  geri: {
-    width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: "#6E7F90",
-    backgroundColor: RENK.beyaz, alignItems: "center", justifyContent: "center",
-  },
-  geriYazi: { fontSize: 20, color: RENK.yazi },
-  baslik: { fontSize: 28, fontWeight: "bold", color: RENK.yazi },
-  alt: { fontSize: 14, color: RENK.soluk },
-  satir: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  durum: { fontSize: 14, fontWeight: "bold", color: RENK.vurgu },
-  mesaj: { fontSize: 16, color: RENK.soluk, textAlign: "center", marginTop: 20 },
-  alt2: { marginTop: "auto", gap: 12 },
-  tamam: { textAlign: "center", color: RENK.soluk, fontSize: 15 },
-  buton: { height: 50, borderRadius: 12, backgroundColor: RENK.vurgu, alignItems: "center", justifyContent: "center" },
-  butonYazi: { color: RENK.beyaz, fontSize: 16, fontWeight: "bold" },
-  silButon: {
-    height: 50, borderRadius: 12, borderWidth: 2, borderColor: RENK.hata,
-    backgroundColor: RENK.beyaz, alignItems: "center", justifyContent: "center",
-  },
-  silYazi: { color: RENK.hata, fontSize: 15, fontWeight: "bold" },
-});
+const stiller = (RENK) =>
+  StyleSheet.create({
+    ekran: { flex: 1, backgroundColor: RENK.zemin },
+    icerik: { flex: 1, padding: 20, gap: 20 },
+    geri: {
+      width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: RENK.girdiKenar,
+      backgroundColor: RENK.yuzey, alignItems: "center", justifyContent: "center",
+    },
+    geriYazi: { fontSize: 20, color: RENK.yazi },
+    baslik: { fontSize: 28, fontWeight: "bold", color: RENK.yazi },
+    alt: { fontSize: 14, color: RENK.soluk },
+    satir: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+    durum: { fontSize: 14, fontWeight: "bold", color: RENK.vurguYazi },
+    mesaj: { fontSize: 16, color: RENK.soluk, textAlign: "center", marginTop: 20 },
+    alt2: { marginTop: "auto", gap: 12 },
+    tamam: { textAlign: "center", color: RENK.soluk, fontSize: 15 },
+    buton: { height: 50, borderRadius: 12, backgroundColor: RENK.vurgu, alignItems: "center", justifyContent: "center" },
+    butonYazi: { color: RENK.beyaz, fontSize: 16, fontWeight: "bold" },
+    silButon: {
+      height: 50, borderRadius: 12, borderWidth: 2, borderColor: RENK.hata,
+      backgroundColor: RENK.yuzey, alignItems: "center", justifyContent: "center",
+    },
+    silYazi: { color: RENK.hata, fontSize: 15, fontWeight: "bold" },
+  });

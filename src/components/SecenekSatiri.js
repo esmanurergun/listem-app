@@ -1,7 +1,10 @@
-import { View, Text, Pressable, StyleSheet } from "react-native";
-import { RENK } from "../data/tema";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useTema } from "../context/TemaContext";
 
 export default function SecenekSatiri({ secenekler, secili, onSec }) {
+  const { renk: RENK } = useTema();
+  const styles = stiller(RENK);
+
   return (
     <View style={styles.satir}>
       {secenekler.map((s) => (
@@ -17,18 +20,19 @@ export default function SecenekSatiri({ secenekler, secili, onSec }) {
   );
 }
 
-const styles = StyleSheet.create({
-  satir: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  chip: {
-    minHeight: 44,
-    paddingHorizontal: 16,
-    borderRadius: 22,
-    borderWidth: 1,
-    borderColor: "#6E7F90",
-    backgroundColor: RENK.beyaz,
-    justifyContent: "center",
-  },
-  chipSecili: { backgroundColor: RENK.vurgu, borderColor: RENK.vurgu },
-  yazi: { fontSize: 14, fontWeight: "600", color: RENK.yazi },
-  yaziSecili: { color: RENK.beyaz },
-});
+const stiller = (RENK) =>
+  StyleSheet.create({
+    satir: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+    chip: {
+      minHeight: 44,
+      paddingHorizontal: 16,
+      borderRadius: 22,
+      borderWidth: 1,
+      borderColor: RENK.girdiKenar,
+      backgroundColor: RENK.yuzey,
+      justifyContent: "center",
+    },
+    chipSecili: { backgroundColor: RENK.vurgu, borderColor: RENK.vurgu },
+    yazi: { fontSize: 14, fontWeight: "600", color: RENK.yazi },
+    yaziSecili: { color: RENK.beyaz },
+  });
