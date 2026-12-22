@@ -1,8 +1,11 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { RENK } from "../data/tema";
+import { useTema } from "../context/TemaContext";
 import Yildizlar from "./Yildizlar";
 
 export default function KayitKarti({ kayit, onPress }) {
+  const { renk: RENK } = useTema();
+  const styles = stiller(RENK);
+
   return (
     <Pressable onPress={onPress} style={styles.kart}>
       <View style={styles.metin}>
@@ -17,20 +20,21 @@ export default function KayitKarti({ kayit, onPress }) {
   );
 }
 
-const styles = StyleSheet.create({
-  kart: {
-    backgroundColor: RENK.yuzey,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: RENK.kenar,
-    padding: 14,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  metin: { flex: 1, gap: 4 },
-  baslik: { fontSize: 16, fontWeight: "bold", color: RENK.yazi },
-  alt: { fontSize: 13, color: RENK.soluk },
-  sag: { alignItems: "flex-end", gap: 6 },
-  durum: { fontSize: 12, fontWeight: "bold", color: RENK.vurgu },
-});
+const stiller = (RENK) =>
+  StyleSheet.create({
+    kart: {
+      backgroundColor: RENK.yuzey,
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: RENK.kenar,
+      padding: 14,
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+    },
+    metin: { flex: 1, gap: 4 },
+    baslik: { fontSize: 16, fontWeight: "bold", color: RENK.yazi },
+    alt: { fontSize: 13, color: RENK.soluk },
+    sag: { alignItems: "flex-end", gap: 6 },
+    durum: { fontSize: 12, fontWeight: "bold", color: RENK.vurguYazi },
+  });
