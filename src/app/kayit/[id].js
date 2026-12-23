@@ -3,6 +3,8 @@ import { useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import OnayKutusu from "../../components/OnayKutusu";
+import Rozet from "../../components/Rozet";
+import TurIkonu from "../../components/TurIkonu";
 import Yildizlar from "../../components/Yildizlar";
 import { useKayitlar } from "../../context/KayitContext";
 import { useTema } from "../../context/TemaContext";
@@ -71,13 +73,16 @@ export default function Detay() {
       <View style={styles.icerik}>
         {ustBar}
 
-        <View style={{ gap: 4 }}>
-          <Text style={styles.baslik}>{kayit.baslik}</Text>
-          <Text style={styles.alt}>{kayit.tur}</Text>
+        <View style={styles.baslikSatiri}>
+          <TurIkonu tur={kayit.tur} kutu={60} />
+          <View style={{ flex: 1, gap: 4 }}>
+            <Text style={styles.baslik}>{kayit.baslik}</Text>
+            <Text style={styles.alt}>{kayit.tur}</Text>
+          </View>
         </View>
 
         <View style={styles.satir}>
-          <Text style={styles.durum}>{kayit.durum}</Text>
+          <Rozet durum={kayit.durum} buyuk />
           <Yildizlar puan={kayit.puan} onSec={(n) => puanVer(kayit.id, n)} boyut={28} />
         </View>
 
@@ -86,14 +91,25 @@ export default function Detay() {
         <View style={styles.alt2}>
           {sonraki ? (
             <Pressable style={styles.buton} onPress={() => durumIlerlet(kayit.id)}>
-              <Text style={styles.butonYazi}>Durumu ilerlet: {sonraki}</Text>
+              <Text style={styles.butonYazi}>{sonraki} olarak işaretle</Text>
             </Pressable>
           ) : (
             <Text style={styles.tamam}>Bu kayıt tamamlandı.</Text>
           )}
-          <Pressable style={styles.silButon} onPress={() => setOnayAcik(true)}>
-            <Text style={styles.silYazi}>Sil</Text>
-          </Pressable>
+          <View style={styles.ikili}>
+            <Pressable
+              style={[styles.kenarButon, { borderColor: RENK.vurgu }]}
+              onPress={() => router.push(`/ekle?id=${kayit.id}`)}
+            >
+              <Text style={[styles.kenarYazi, { color: RENK.vurguYazi }]}>Düzenle</Text>
+            </Pressable>
+            <Pressable
+              style={[styles.kenarButon, { borderColor: RENK.hata }]}
+              onPress={() => setOnayAcik(true)}
+            >
+              <Text style={[styles.kenarYazi, { color: RENK.hata }]}>Sil</Text>
+            </Pressable>
+          </View>
         </View>
       </View>
 
@@ -117,18 +133,19 @@ const stiller = (RENK) =>
       backgroundColor: RENK.yuzey, alignItems: "center", justifyContent: "center",
     },
     geriYazi: { fontSize: 20, color: RENK.yazi },
+    baslikSatiri: { flexDirection: "row", alignItems: "center", gap: 14 },
     baslik: { fontSize: 28, fontWeight: "bold", color: RENK.yazi },
     alt: { fontSize: 14, color: RENK.soluk },
     satir: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-    durum: { fontSize: 14, fontWeight: "bold", color: RENK.vurguYazi },
     mesaj: { fontSize: 16, color: RENK.soluk, textAlign: "center", marginTop: 20 },
     alt2: { marginTop: "auto", gap: 12 },
     tamam: { textAlign: "center", color: RENK.soluk, fontSize: 15 },
     buton: { height: 50, borderRadius: 12, backgroundColor: RENK.vurgu, alignItems: "center", justifyContent: "center" },
     butonYazi: { color: RENK.beyaz, fontSize: 16, fontWeight: "bold" },
-    silButon: {
-      height: 50, borderRadius: 12, borderWidth: 2, borderColor: RENK.hata,
+    ikili: { flexDirection: "row", gap: 12 },
+    kenarButon: {
+      flex: 1, height: 50, borderRadius: 12, borderWidth: 2,
       backgroundColor: RENK.yuzey, alignItems: "center", justifyContent: "center",
     },
-    silYazi: { color: RENK.hata, fontSize: 15, fontWeight: "bold" },
+    kenarYazi: { fontSize: 15, fontWeight: "bold" },
   });

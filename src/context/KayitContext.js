@@ -1,5 +1,5 @@
-import { createContext, useContext, useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { createContext, useContext, useEffect, useState } from "react";
 import { DURUMLAR } from "../data/sabitler";
 
 const ANAHTAR = "kayitlar";
@@ -42,6 +42,10 @@ export function KayitProvider({ children }) {
     setKayitlar([kayit, ...kayitlar]); // push yok, yeni dizi oluşturuyoruz
   }
 
+  function guncelle(id, alanlar) {
+    setKayitlar(kayitlar.map((k) => (k.id === id ? { ...k, ...alanlar } : k)));
+  }
+
   function durumIlerlet(id) {
     setKayitlar(
       kayitlar.map((k) => {
@@ -55,12 +59,15 @@ export function KayitProvider({ children }) {
   function sil(id) {
     setKayitlar(kayitlar.filter((k) => k.id !== id));
   }
+
   function puanVer(id, puan) {
     setKayitlar(kayitlar.map((k) => (k.id === id ? { ...k, puan } : k)));
   }
-  
+
   return (
-    <KayitContext.Provider value={{ kayitlar, yuklendi, hata, ekle, durumIlerlet, sil, puanVer }}>
+    <KayitContext.Provider
+      value={{ kayitlar, yuklendi, hata, ekle, guncelle, durumIlerlet, sil, puanVer }}
+    >
       {children}
     </KayitContext.Provider>
   );
