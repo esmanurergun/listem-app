@@ -22,14 +22,14 @@ export default function Acilis() {
   }, []);
 
   return (
-    <View style={[styles.ekran, { backgroundColor: RENK.zemin }]}>
+    <View style={[styles.ekran, { backgroundColor: RENK.acilis }]}>
       <View style={[styles.logo, { backgroundColor: RENK.vurgu }]} accessible accessibilityLabel="Listem logosu">
         <Satir genislik={37} nokta="#F2B84B" />
         <Satir genislik={30} nokta="#FFFFFF" />
         <Satir genislik={22} nokta="#FFFFFF" />
       </View>
       <Text style={[styles.ad, { color: RENK.yazi }]}>Listem</Text>
-      <Text style={[styles.alt, { color: RENK.soluk }]}>Kitap, film ve dizi takibi</Text>
+      <Text style={[styles.alt, { color: RENK.yazi }]}>Kitap, film ve dizi takibi</Text>
     </View>
   );
 }
