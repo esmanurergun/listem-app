@@ -1,8 +1,10 @@
 export const ACIK = {
   zemin: "#F3F6F9",
+  acilis: "#C9DAE8",
   yuzey: "#FFFFFF",
   vurgu: "#3F6E96",
   vurguYazi: "#3F6E96",
+  ikonZemin: "#E3ECF4",
   yazi: "#1F2A36",
   soluk: "#566575",
   kenar: "#D9E2EB",
@@ -10,13 +12,20 @@ export const ACIK = {
   hata: "#B3261E",
   beyaz: "#FFFFFF",
   yildiz: "#B7791F",
+  rozet: {
+    "Sırada": { zemin: "#E9EDF2", yazi: "#33475B" },
+    "Devam ediyor": { zemin: "#FFEBD0", yazi: "#7A3F00" },
+    "Bitti": { zemin: "#DFF2E5", yazi: "#17602F" },
+  },
 };
 
 export const KOYU = {
   zemin: "#121A23",
+  acilis: "#121A23",
   yuzey: "#1C2733",
   vurgu: "#3F6E96",
   vurguYazi: "#8DBBE3",
+  ikonZemin: "#2A3A4B",
   yazi: "#E8EEF4",
   soluk: "#A3B1C0",
   kenar: "#2C3A49",
@@ -24,4 +33,9 @@ export const KOYU = {
   hata: "#E5645A",
   beyaz: "#FFFFFF",
   yildiz: "#E0A93B",
+  rozet: {
+    "Sırada": { zemin: "#2A3744", yazi: "#C5D2E0" },
+    "Devam ediyor": { zemin: "#4A3516", yazi: "#FFD9A3" },
+    "Bitti": { zemin: "#1B3D2A", yazi: "#A9E0BC" },
+  },
 };
