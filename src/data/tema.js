@@ -20,9 +20,9 @@ export const ACIK = {
 };
 
 export const KOYU = {
-  zemin: "#121A23",
-  acilis: "#1B2D3D",
-  yuzey: "#1C2733",
+  zemin: "#102230",
+  acilis: "#1B3347",
+  yuzey: "#1A2F40",
   vurgu: "#3F6E96",
   vurguYazi: "#8DBBE3",
   ikonZemin: "#2A3A4B",
