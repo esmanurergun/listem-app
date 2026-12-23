@@ -21,7 +21,7 @@ export const ACIK = {
 
 export const KOYU = {
   zemin: "#121A23",
-  acilis: "#121A23",
+  acilis: "#1B2D3D",
   yuzey: "#1C2733",
   vurgu: "#3F6E96",
   vurguYazi: "#8DBBE3",
