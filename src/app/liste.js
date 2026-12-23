@@ -3,10 +3,13 @@ import { useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import KayitKarti from "../components/KayitKarti";
+import OzetKarti from "../components/OzetKarti";
 import SecenekSatiri from "../components/SecenekSatiri";
 import { useKayitlar } from "../context/KayitContext";
 import { useTema } from "../context/TemaContext";
 import { TURLER } from "../data/sabitler";
+
+const SIRALAMALAR = ["En yeni", "Puana göre", "A-Z"];
 
 export default function Liste() {
   const router = useRouter();
@@ -15,12 +18,24 @@ export default function Liste() {
   const styles = stiller(RENK);
   const [arama, setArama] = useState("");
   const [turFiltre, setTurFiltre] = useState("Tümü");
+  const [siralama, setSiralama] = useState("En yeni");
 
-  const gorunen = kayitlar.filter(
-    (k) =>
-      k.baslik.toLocaleLowerCase("tr").includes(arama.toLocaleLowerCase("tr")) &&
-      (turFiltre === "Tümü" || k.tur === turFiltre)
-  );
+  const gorunen = kayitlar
+    .filter(
+      (k) =>
+        k.baslik.toLocaleLowerCase("tr").includes(arama.toLocaleLowerCase("tr")) &&
+        (turFiltre === "Tümü" || k.tur === turFiltre)
+    )
+    .sort((a, b) => {
+      if (siralama === "Puana göre") return b.puan - a.puan;
+      if (siralama === "A-Z") return a.baslik.localeCompare(b.baslik, "tr");
+      return b.eklenmeTarihi.localeCompare(a.eklenmeTarihi);
+    });
+
+  function siralamaDegistir() {
+    const sira = (SIRALAMALAR.indexOf(siralama) + 1) % SIRALAMALAR.length;
+    setSiralama(SIRALAMALAR[sira]);
+  }
 
   function icerik() {
     if (!yuklendi) return <ActivityIndicator size="large" color={RENK.vurguYazi} style={{ marginTop: 40 }} />;
@@ -53,6 +68,9 @@ export default function Liste() {
             <Text style={styles.temaIkon}>{koyu ? "☀" : "☾"}</Text>
           </Pressable>
         </View>
+
+        <OzetKarti kayitlar={kayitlar} />
+
         <TextInput
           style={styles.girdi}
           value={arama}
@@ -62,6 +80,17 @@ export default function Liste() {
           accessibilityLabel="Başlık ara"
         />
         <SecenekSatiri secenekler={["Tümü", ...TURLER]} secili={turFiltre} onSec={setTurFiltre} />
+
+        <View style={styles.siraSatiri}>
+          <Text style={styles.siraYazi}>{gorunen.length} sonuç</Text>
+          <Pressable
+            onPress={siralamaDegistir}
+            accessibilityLabel={`Sıralama: ${siralama}. Değiştirmek için dokun`}
+            style={styles.siraButon}
+          >
+            <Text style={styles.siraButonYazi}>Sırala: {siralama}</Text>
+          </Pressable>
+        </View>
       </View>
 
       <View style={styles.liste}>{icerik()}</View>
@@ -78,7 +107,7 @@ export default function Liste() {
 const stiller = (RENK) =>
   StyleSheet.create({
     ekran: { flex: 1, backgroundColor: RENK.zemin },
-    ust: { padding: 20, gap: 12 },
+    ust: { padding: 20, paddingBottom: 8, gap: 12 },
     baslikSatiri: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
     baslik: { fontSize: 28, fontWeight: "bold", color: RENK.yazi },
     temaButon: {
@@ -91,6 +120,10 @@ const stiller = (RENK) =>
       height: 48, borderWidth: 1, borderColor: RENK.girdiKenar, borderRadius: 12,
       paddingHorizontal: 14, fontSize: 15, backgroundColor: RENK.yuzey, color: RENK.yazi,
     },
+    siraSatiri: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+    siraYazi: { fontSize: 13, color: RENK.soluk },
+    siraButon: { minHeight: 44, justifyContent: "center" },
+    siraButonYazi: { fontSize: 13, fontWeight: "bold", color: RENK.vurguYazi },
     liste: { flex: 1, paddingHorizontal: 20 },
     mesaj: { textAlign: "center", marginTop: 40, fontSize: 15, color: RENK.soluk },
     alt: { padding: 20, backgroundColor: RENK.yuzey, borderTopWidth: 1, borderTopColor: RENK.kenar },
