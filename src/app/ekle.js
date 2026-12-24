@@ -45,7 +45,7 @@ export default function Ekle() {
       setHata("Başlık boş bırakılamaz.");
       return;
     }
-    const alanlar = { baslik: baslik.trim(), tur, durum, puan };
+    const alanlar = { baslik: baslik.trim(), tur, durum, puan: durum === "Bitti" ? puan : 0 };
     if (duzenlenen) guncelle(duzenlenen.id, alanlar);
     else ekle(alanlar);
     geri();
@@ -108,11 +108,13 @@ export default function Ekle() {
           <Text style={styles.etiket}>Durum</Text>
           <SecenekSatiri secenekler={DURUMLAR} secili={durum} onSec={setDurum} />
         </View>
-
+      
+      {durum === "Bitti" && (
         <View>
           <Text style={styles.etiket}>Puan</Text>
           <Yildizlar puan={puan} onSec={setPuan} boyut={32} />
         </View>
+      )}
 
         <Pressable style={styles.buton} onPress={kaydet}>
           <Text style={styles.butonYazi}>{duzenlenen ? "Değişiklikleri kaydet" : "Kaydet"}</Text>

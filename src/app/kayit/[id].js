@@ -8,12 +8,11 @@ import TurIkonu from "../../components/TurIkonu";
 import Yildizlar from "../../components/Yildizlar";
 import { useKayitlar } from "../../context/KayitContext";
 import { useTema } from "../../context/TemaContext";
-import { DURUMLAR } from "../../data/sabitler";
 
 export default function Detay() {
   const router = useRouter();
   const { id } = useLocalSearchParams();
-  const { kayitlar, yuklendi, durumIlerlet, sil, puanVer } = useKayitlar();
+  const { kayitlar, yuklendi, sil} = useKayitlar();
   const { renk: RENK } = useTema();
   const styles = stiller(RENK);
   const [onayAcik, setOnayAcik] = useState(false);
@@ -62,8 +61,6 @@ export default function Detay() {
     );
   }
 
-  const sira = DURUMLAR.indexOf(kayit.durum);
-  const sonraki = DURUMLAR[sira + 1]; // son durumdaysa undefined olur
   const tarih = new Date(kayit.eklenmeTarihi).toLocaleDateString("tr-TR", {
     day: "numeric", month: "long", year: "numeric",
   });
@@ -83,19 +80,12 @@ export default function Detay() {
 
         <View style={styles.satir}>
           <Rozet durum={kayit.durum} buyuk />
-          <Yildizlar puan={kayit.puan} onSec={(n) => puanVer(kayit.id, n)} boyut={28} />
+          {kayit.durum === "Bitti" && <Yildizlar puan={kayit.puan} boyut={28} />}
         </View>
 
         <Text style={styles.alt}>{tarih} tarihinde eklendi</Text>
 
         <View style={styles.alt2}>
-          {sonraki ? (
-            <Pressable style={styles.buton} onPress={() => durumIlerlet(kayit.id)}>
-              <Text style={styles.butonYazi}>{sonraki} olarak işaretle</Text>
-            </Pressable>
-          ) : (
-            <Text style={styles.tamam}>Bu kayıt tamamlandı.</Text>
-          )}
           <View style={styles.ikili}>
             <Pressable
               style={[styles.kenarButon, { borderColor: RENK.vurgu }]}
@@ -139,7 +129,6 @@ const stiller = (RENK) =>
     satir: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
     mesaj: { fontSize: 16, color: RENK.soluk, textAlign: "center", marginTop: 20 },
     alt2: { marginTop: "auto", gap: 12 },
-    tamam: { textAlign: "center", color: RENK.soluk, fontSize: 15 },
     buton: { height: 50, borderRadius: 12, backgroundColor: RENK.vurgu, alignItems: "center", justifyContent: "center" },
     butonYazi: { color: RENK.beyaz, fontSize: 16, fontWeight: "bold" },
     ikili: { flexDirection: "row", gap: 12 },

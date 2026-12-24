@@ -1,6 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, useContext, useEffect, useState } from "react";
-import { DURUMLAR } from "../data/sabitler";
 
 const ANAHTAR = "kayitlar";
 const KayitContext = createContext(null);

@@ -17,7 +17,7 @@ export default function KayitKarti({ kayit, onPress }) {
       </View>
       <View style={styles.sag}>
         <Rozet durum={kayit.durum} />
-        <Yildizlar puan={kayit.puan} />
+        {kayit.durum === "Bitti" && <Yildizlar puan={kayit.puan} />}
       </View>
     </Pressable>
   );

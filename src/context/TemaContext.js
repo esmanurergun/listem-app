@@ -7,6 +7,7 @@ const TemaContext = createContext(null);
 
 export function TemaProvider({ children }) {
   const [koyu, setKoyu] = useState(false);
+  const [hazir, setHazir] = useState(false);
 
   // Uygulama açılınca kayıtlı temayı oku
   useEffect(() => {
@@ -14,7 +15,8 @@ export function TemaProvider({ children }) {
       .then((m) => {
         if (m === "koyu") setKoyu(true);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setHazir(true));
   }, []);
 
   function temaDegistir() {
@@ -22,6 +24,9 @@ export function TemaProvider({ children }) {
     setKoyu(yeni);
     AsyncStorage.setItem(ANAHTAR, yeni ? "koyu" : "acik").catch(() => {});
   }
+
+  // Tema okunana kadar hiçbir şey çizme, yoksa önce açık tema görünüp sonra koyuya geçer
+  if (!hazir) return null;
 
   return (
     <TemaContext.Provider value={{ renk: koyu ? KOYU : ACIK, koyu, temaDegistir }}>
