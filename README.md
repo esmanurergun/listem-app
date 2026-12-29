@@ -1,56 +1,87 @@
-# Welcome to your Expo app 👋
+# Listem
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Okuduğun kitapları, izlediğin film ve dizileri tek yerde kaydedip takip etmeni sağlayan bir uygulama. Her kayıt için tür, durum (Sırada, Devam ediyor, Bitti) ve bittiğinde bir puan tutulur. Kayıtlar arama, tür filtresi ve sıralama ile bulunabilir.
 
-## Get started
+Hazırlayan: Esma Nur ERGÜN
 
-1. Install dependencies
+**Canlı uygulama:** https://esmanurergun.github.io/listem-app
 
-   ```bash
-   npm install
-   ```
+**Tanıtım videosu:** [video bağlantısını buraya ekle]
 
-2. Start the app
+## Ekran görüntüleri
 
-   ```bash
-   npx expo start
-   ```
+| Liste | Yeni kayıt |
+|---|---|
+| ![Liste ekranı](docs/liste.png) | ![Yeni kayıt ekranı](docs/ekle.png) |
 
-In the output, you'll find options to open the app in a
+| Kayıt detayı | Koyu tema |
+|---|---|
+| ![Kayıt detayı](docs/detay.png) | ![Koyu tema](docs/koyu-tema.png) |
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Özellikler
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- **Kayıt ekleme:** Başlık, tür, durum ve puan alanlı form. Başlık boş bırakılırsa ekranda hata mesajı çıkar.
+- **Liste:** Özet kartı (kayıt sayısı ve durumlara göre dağılım), başlığa göre arama, türe göre filtre ve sıralama (en yeni, puana göre, A-Z).
+- **Kayıt detayı:** `/kayit/[id]` adresiyle açılır. Sayfa yenilense de aynı kayıt görünür, kayıt silinmişse "Kayıt bulunamadı" ekranı çıkar.
+- **Düzenleme:** Başlık, tür ve durum değiştirilebilir. Puan yalnızca durum "Bitti" iken verilir ve gösterilir.
+- **Silme:** Tarayıcıda da çalışması için kendi onay kutusuyla (`Modal`) sorulur.
+- **Kalıcı veri:** Kayıtlar cihazda saklanır, uygulama kapatılıp açılınca kaybolmaz.
+- **Durum ekranları:** Boş liste, yükleniyor, hata ve sonuç bulunamadı mesajları.
+- **Karanlık mod:** Tercih hatırlanır.
+- **Erişilebilirlik:** Yalnızca ikon içeren butonlarda `accessibilityLabel` var. Geniş ekranda içerik ortalanır, telefonda tam genişlikte görünür.
 
-## Get a fresh project
+## Kullanılan teknolojiler
 
-When you're ready, run:
+| Teknoloji | Ne için |
+|---|---|
+| Expo ve React Native | Uygulama ve web çıktısı |
+| Expo Router | Ekranlar arası gezinme ve `/kayit/[id]` gibi parametreli adresler |
+| AsyncStorage | Kayıtların ve tema tercihinin cihazda saklanması |
+| React Context | Kayıtların ve temanın uygulama genelinde paylaşılması |
+| react-native-svg | Tür ikonlarının çizilmesi |
+| gh-pages | GitHub Pages yayını |
 
-```bash
-npm run reset-project
+**Seçmeli özellik:** Context ile karanlık mod. `TemaContext` açık ve koyu renk setlerinden birini bütün ekranlara dağıtır, seçim AsyncStorage'a yazılır ve uygulama açılırken okunur.
+
+## Klasör yapısı
+
+```
+src/
+  app/            Ekranlar (index, liste, ekle, kayit/[id]) ve kök yerleşim
+  components/     KayitKarti, OzetKarti, Rozet, TurIkonu, Yildizlar,
+                  SecenekSatiri, OnayKutusu
+  context/        KayitContext (kayıtlar ve işlemler), TemaContext (tema)
+  data/           tema.js (renkler), sabitler.js (tür ve durum listeleri)
+assets/images/    Logo ve uygulama simgeleri
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Yerel kurulum
 
-### Other setup steps
+Node.js yüklü olmalı.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+git clone https://github.com/esmanurergun/listem-app.git
+cd listem-app
+npm install
+npx expo start
+```
 
-## Learn more
+Tarayıcıda açmak için terminalde `w` tuşuna bas ya da `npx expo start --web` yaz. Telefonda denemek için Expo Go uygulamasıyla çıkan karekodu okut.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Yayın
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Uygulama GitHub Pages üzerinden yayınlanır. `app.json` içinde `baseUrl` depo adına (`/listem-app`) ayarlıdır.
 
-## Join the community
+```bash
+npm run deploy
+```
 
-Join our community of developers creating universal apps.
+Komut uygulamayı derleyip `gh-pages` dalına gönderir. Birkaç dakika sonra canlı adres güncellenir.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Veri ve gizlilik
+
+Uygulamada sunucu, hesap ya da gizli anahtar yoktur, `.env` dosyası kullanılmaz. Veriler yalnızca kullanıcının cihazında (webde tarayıcının yerel depolamasında) saklanır. Başka bir cihazda ya da tarayıcıda liste boş başlar.
+
+## Yapay zekâ kullanımı
+
+Geliştirme sürecinde yapay zekâ aracından yararlanıldı. Hangi bölümlerde, ne kadar ve nasıl kullanıldığı teslim klasöründeki YZ kullanım beyanında yazılıdır.
