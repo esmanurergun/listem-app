@@ -6,8 +6,6 @@ Hazırlayan: Esma Nur ERGÜN
 
 **Canlı uygulama:** https://esmanurergun.github.io/listem-app
 
-**Tanıtım videosu:** [video bağlantısını buraya ekle]
-
 ## Ekran görüntüleri
 
 | Liste | Yeni kayıt |
@@ -29,6 +27,7 @@ Hazırlayan: Esma Nur ERGÜN
 - **Durum ekranları:** Boş liste, yükleniyor, hata ve sonuç bulunamadı mesajları.
 - **Karanlık mod:** Tercih hatırlanır.
 - **Erişilebilirlik:** Yalnızca ikon içeren butonlarda `accessibilityLabel` var. Geniş ekranda içerik ortalanır, telefonda tam genişlikte görünür.
+- **Context ile karanlık mod:** `TemaContext` açık ve koyu renk setlerinden birini bütün ekranlara dağıtır, seçim AsyncStorage'a yazılır ve uygulama açılırken okunur.
 
 ## Kullanılan teknolojiler
 
@@ -41,7 +40,6 @@ Hazırlayan: Esma Nur ERGÜN
 | react-native-svg | Tür ikonlarının çizilmesi |
 | gh-pages | GitHub Pages yayını |
 
-**Seçmeli özellik:** Context ile karanlık mod. `TemaContext` açık ve koyu renk setlerinden birini bütün ekranlara dağıtır, seçim AsyncStorage'a yazılır ve uygulama açılırken okunur.
 
 ## Klasör yapısı
 
@@ -84,4 +82,4 @@ Uygulamada sunucu, hesap ya da gizli anahtar yoktur, `.env` dosyası kullanılma
 
 ## Yapay zekâ kullanımı
 
-Geliştirme sürecinde yapay zekâ aracından yararlanıldı. Hangi bölümlerde, ne kadar ve nasıl kullanıldığı teslim klasöründeki YZ kullanım beyanında yazılıdır.
+Geliştirme sürecinde yapay zekâ aracından yararlanıldı. 
